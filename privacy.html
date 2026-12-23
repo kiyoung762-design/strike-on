@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>개인정보처리방침 — 스트라이크ON</title>
+  <meta name="description" content="스트라이크ON( STRIKE ON ) 개인정보처리방침 — 회원가입·광고·추적 없이 기록은 100% 기기 안에만 저장됩니다. (KO / EN / JA)" />
+  <meta name="theme-color" content="#0a0820" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" href="assets/favicon.png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <style>
+    :root{
+      --bg:#08061c; --bg-deep:#05040f; --panel:#141134; --panel2:#1b1744; --line:#2a2a55; --line2:#3b3b74;
+      --cream:#f2f4ff; --cream-dim:#c3c9ea; --muted:#8f97c0;
+      --gold:#ffd23f; --gold-hi:#ffe27a; --gold-soft:rgba(255,210,63,.12);
+      --pink:#ff3da6; --cyan:#22e3ff;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html{-webkit-text-size-adjust:100%}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Noto Sans JP','Malgun Gothic','Hiragino Sans',sans-serif;
+      background:
+        radial-gradient(900px 460px at 15% -120px, rgba(255,61,166,.16), transparent 70%),
+        radial-gradient(900px 460px at 85% -60px, rgba(34,227,255,.12), transparent 70%),
+        linear-gradient(180deg,#0c0a28 0%,#08061c 40%,#05040f 100%);
+      background-attachment:fixed;
+      color:var(--cream);
+      min-height:100dvh;
+      line-height:1.78;
+      font-size:14.5px;
+      letter-spacing:-.01em;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+    }
+    .wrap{max-width:760px;margin:0 auto;padding:22px 18px calc(40px + env(safe-area-inset-bottom))}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+    .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--cream)}
+    .brand-mark{position:relative;width:28px;height:28px;border-radius:9px;flex:none;
+      background:linear-gradient(150deg,#ff8ad4,var(--pink) 55%,#7b1fd0);
+      box-shadow:0 4px 12px -2px rgba(255,61,166,.45), inset 0 1px 0 rgba(255,255,255,.35);
+      display:grid;place-items:center}
+    .brand-mark::before{content:"";width:15px;height:15px;border-radius:50%;
+      background:radial-gradient(circle at 34% 31%, #f2f4ff 0 16%, #0b0a20 17% 100%);
+      box-shadow:0 0 0 2px #0b0a20}
+    .brand-name{font-size:18px;font-weight:900;letter-spacing:-.03em;line-height:1}
+    .brand-name em{font-style:normal;color:var(--cyan);margin-left:1px}
+    .back{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;
+      border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--cream-dim);
+      font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+    .back:active{transform:scale(.96)}
+    .langs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
+    .langs button{
+      flex:1 1 0;min-width:92px;min-height:40px;border-radius:12px;border:1px solid var(--line2);
+      background:var(--panel);color:var(--cream-dim);font:inherit;font-size:13px;font-weight:800;cursor:pointer;
+      letter-spacing:.01em
+    }
+    .langs button[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft);color:var(--gold-hi)}
+    .langs button:focus-visible,.back:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+    .doc{display:none}
+    .doc.on{display:block}
+    .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;
+      text-transform:uppercase;color:var(--gold-hi);background:var(--gold-soft);border:1px solid rgba(255,210,63,.28);
+      border-radius:999px;padding:4px 10px;margin-bottom:12px}
+    h1{font-size:25px;line-height:1.28;letter-spacing:-.035em;font-weight:900;color:#fff}
+    .effective{margin-top:7px;font-size:12.5px;color:var(--muted);font-weight:600}
+    .lead{margin-top:12px;color:var(--cream-dim);font-size:14px}
+    .summary{
+      margin:18px 0 4px;padding:15px 15px 13px;border-radius:16px;
+      background:linear-gradient(180deg, rgba(255,210,63,.13), rgba(255,210,63,.04));
+      border:1px solid rgba(255,210,63,.32);
+    }
+    .summary h2{margin:0 0 8px;padding:0;border:0;font-size:13.5px;color:var(--gold-hi);letter-spacing:-.01em}
+    .summary ul{list-style:none;display:grid;gap:7px}
+    .summary li{position:relative;padding-left:19px;font-size:13.5px;color:#f5f3ea;line-height:1.6}
+    .summary li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:2px;
+      background:linear-gradient(150deg,#ffe27a,var(--gold))}
+    .summary strong{color:#fff;font-weight:800}
+    h2{font-size:16.5px;font-weight:800;letter-spacing:-.025em;color:#fff;
+      margin:28px 0 9px;padding-left:11px;position:relative;line-height:1.35}
+    h2::before{content:"";position:absolute;left:0;top:.32em;bottom:.22em;width:3px;border-radius:2px;
+      background:linear-gradient(180deg,#ff8ad4,var(--pink))}
+    h3{font-size:14px;font-weight:800;color:#f7f2e9;margin:14px 0 4px}
+    p{margin:6px 0;color:var(--cream-dim)}
+    p strong, li strong{color:#fff;font-weight:800}
+    ul.list{list-style:none;margin:7px 0 0;display:grid;gap:6px}
+    ul.list li{position:relative;padding-left:15px;color:var(--cream-dim)}
+    ul.list li::before{content:"";position:absolute;left:1px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.85}
+    .note{margin:10px 0 0;padding:11px 13px;border-radius:12px;background:var(--panel);border:1px solid var(--line);
+      font-size:13px;color:var(--cream-dim)}
+    .note b{color:#fff}
+    .kv{margin:10px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02)}
+    .kv .row{display:grid;grid-template-columns:minmax(96px,32%) 1fr;gap:0;border-top:1px solid var(--line)}
+    .kv .row:first-child{border-top:0}
+    .kv .k{padding:10px 12px;font-size:12.5px;font-weight:800;color:var(--cream-dim);background:rgba(255,255,255,.025)}
+    .kv .v{padding:10px 12px;font-size:13px;color:#f7f2e9;word-break:keep-all;overflow-wrap:anywhere}
+    .kv .v code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--gold-hi)}
+    a{color:var(--cyan);text-decoration:underline;text-underline-offset:2px;word-break:break-word}
+    .biz{margin-top:12px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line2)}
+    .biz dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+    .biz dt{color:var(--muted);font-weight:700;white-space:nowrap}
+    .biz dd{color:#f7f2e9;min-width:0;overflow-wrap:anywhere}
+    footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
+      font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+    footer a{color:var(--cream-dim)}
+    @media (max-width:420px){
+      .wrap{padding:18px 16px calc(36px + env(safe-area-inset-bottom))}
+      h1{font-size:22px}
+      body{font-size:14px}
+      .kv .row{grid-template-columns:1fr;}
+      .kv .k{padding:8px 12px 4px;background:transparent}
+      .kv .v{padding:2px 12px 10px}
+      .biz dl{grid-template-columns:1fr;gap:2px}
+      .biz dd{margin-bottom:7px}
+    }
+    @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./" aria-label="스트라이크ON">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">스트라이크<em>ON</em></span>
+      </a>
+      <a class="back" href="./">← 앱으로</a>
+    </div>
+
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="ko" aria-pressed="true" lang="ko">한국어</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">English</button>
+      <button type="button" data-lang-btn="ja" aria-pressed="false" lang="ja">日本語</button>
+    </div>
+
+    <!-- ═══════════════════ 한국어 ═══════════════════ -->
+    <article class="doc on" data-doc="ko" lang="ko">
+      <span class="eyebrow">스트라이크ON · 다온소프트</span>
+      <h1>개인정보처리방침</h1>
+      <p class="effective">시행일: 2026년 12월 23일</p>
+      <p class="lead">「스트라이크ON」(이하 “앱”)은 <strong>다온소프트(DAONSOFT)</strong>가 운영하는 볼링 게임입니다. 앱은 이용자의 개인정보를 소중히 여기며 관련 법령을 준수합니다. 이 방침은 앱이 어떤 정보를 어떤 방식으로 다루는지 알려 드립니다.</p>
+
+      <div class="summary">
+        <h2>핵심만 먼저</h2>
+        <ul>
+          <li><strong>회원가입·로그인이 없고, 개인정보를 수집하지 않습니다.</strong></li>
+          <li><strong>게임 기록(최고 점수, 누적 스트라이크, 해금한 볼, 챌린지 별, 음향·언어 설정)은 100% 기기 안(localStorage)에만</strong> 저장되며 서버로 전송되지 않습니다.</li>
+          <li><strong>광고·결제·제3자 추적 SDK가 없습니다.</strong> 모든 기능을 100% 무료로 제공합니다.</li>
+          <li><strong>진동</strong>은 핀 타격·스트라이크 손맛을 위한 짧은 진동에만 사용하며, 기기 설정에서 언제든 끌 수 있습니다.</li>
+        </ul>
+      </div>
+
+      <h2>1. 수집하는 정보</h2>
+      <ul class="list">
+        <li><strong>개인정보(이름·이메일·전화번호·주소·계정):</strong> 수집하지 않습니다. 회원가입과 로그인이 없습니다.</li>
+        <li><strong>기기에만 저장되는 게임 기록:</strong> 최고 점수, 누적 스트라이크 수, 플레이 횟수, 해금한 볼 목록, 선택한 볼, 스페어 챌린지 별(★), AI 난이도, 배경음·효과음 설정, 언어 설정. 이 정보는 이용자 브라우저의 <code>localStorage</code>에만 보관되며 기기를 벗어나지 않습니다.</li>
+        <li><strong>진동(선택):</strong> 핀 타격·스트라이크·버튼 터치의 손맛을 위한 짧은 진동(<code>navigator.vibrate</code>)에만 사용합니다. 지원 기기에서만 동작하며, 기기 설정에서 끌 수 있습니다.</li>
+        <li><strong>소리:</strong> 배경음악과 효과음은 브라우저의 오디오 기능으로만 재생되며, 마이크 등 녹음 장치에 접근하지 않습니다.</li>
+        <li><strong>네트워크:</strong> 앱 파일과 배경음악을 불러올 때만 접속합니다. 게임 플레이 중 어떤 데이터도 외부로 전송하지 않습니다.</li>
+      </ul>
+
+      <h2>2. 앱 권한과 사용 목적</h2>
+      <div class="kv">
+        <div class="row"><div class="k">진동</div><div class="v">핀 타격·스트라이크 손맛을 위한 짧은 진동에만 사용합니다. 기기 설정에서 끌 수 있습니다.</div></div>
+        <div class="row"><div class="k">저장소(localStorage)</div><div class="v">게임 기록과 음향·언어 설정을 기기에만 저장합니다. 앱 안에서 언제든 초기화(앱 데이터 삭제)할 수 있습니다.</div></div>
+        <div class="row"><div class="k">인터넷</div><div class="v">앱 파일과 배경음악을 불러오는 데만 사용합니다. 게임 기록을 전송하지 않습니다.</div></div>
+        <div class="row"><div class="k">요청하지 않는 권한</div><div class="v">위치, 연락처, 카메라, 마이크, 사진, 알림 권한을 요청하지 않습니다.</div></div>
+      </div>
+
+      <h2>3. 외부 서비스 및 제3자</h2>
+      <p>앱은 <strong>광고를 싣지 않고, 제3자 분석·추적 SDK를 사용하지 않으며, 인앱결제가 없습니다.</strong> 앱 파일을 제공하는 호스팅만 아래와 같이 이용합니다.</p>
+      <ul class="list">
+        <li><strong>GitHub Pages:</strong> 앱 파일과 배경음악을 제공하는 정적 호스팅. 접속 시 일반적인 서버 요청 기록(접속 IP 등)이 남을 수 있습니다.</li>
+        <li><strong>글꼴(없음):</strong> 별도 글꼴 CDN을 쓰지 않고 기기 기본 글꼴을 사용합니다.</li>
+        <li><strong>결제·광고(없음):</strong> 앱은 모든 기능을 100% 무료로 제공하며 카드·결제 정보를 수집하지 않습니다.</li>
+      </ul>
+
+      <h2>4. 보관 및 파기</h2>
+      <p>앱은 이용자 데이터를 <strong>서버에 저장하지 않습니다.</strong> 게임 기록과 설정은 이용자 기기의 저장소(localStorage)에만 보관되며, 브라우저의 사이트 데이터 삭제 또는 앱 삭제로 즉시 함께 지워집니다. 서버에 남는 사본이 없습니다.</p>
+
+      <h2>5. 아동의 개인정보</h2>
+      <p>앱은 만 14세 미만 아동의 개인정보를 의도적으로 수집하지 않습니다. 애초에 계정과 수집하는 개인정보가 없습니다.</p>
+
+      <h2>6. 이용자의 권리</h2>
+      <p>진동은 기기 설정에서 언제든 끌 수 있습니다. 기기에 저장된 기록은 브라우저의 사이트 데이터 삭제나 앱 삭제로 언제든 지울 수 있습니다.</p>
+
+      <h2>7. 방침의 변경</h2>
+      <p>이 방침이 바뀌면 이 페이지에 시행일과 함께 공지합니다.</p>
+
+      <h2>8. 사업자 정보 및 문의</h2>
+      <div class="biz">
+        <dl>
+          <dt>앱</dt><dd>스트라이크ON (STRIKE ON · ストライクON)</dd>
+          <dt>사업자</dt><dd>다온소프트 (DAONSOFT)</dd>
+          <dt>대표</dt><dd>김기영</dd>
+          <dt>사업자등록번호</dt><dd>428-17-02859</dd>
+          <dt>통신판매업 신고번호</dt><dd>제 2026-광주광산-1025 호</dd>
+          <dt>문의</dt><dd><a href="mailto:kiyoung762@gmail.com">kiyoung762@gmail.com</a></dd>
+          <dt>시행일</dt><dd>2026년 12월 23일</dd>
+        </dl>
+      </div>
+      <p class="note">개인정보 관련 문의는 위 이메일로 보내 주세요. 이 페이지는 앱과 같은 도메인에서 제공되며, 앱의 ‘개인정보처리방침’ 링크로 언제든 다시 열 수 있습니다.</p>
+      <footer>
+        <span>© 2026 다온소프트 (DAONSOFT) · 스트라이크ON</span>
+        <a href="./">앱으로 돌아가기</a>
+      </footer>
+    </article>
+
+    <!-- ═══════════════════ English ═══════════════════ -->
+    <article class="doc" data-doc="en" lang="en">
+      <span class="eyebrow">STRIKE ON · DAONSOFT</span>
+      <h1>Privacy Policy</h1>
+      <p class="effective">Effective date: December 23, 2026</p>
+      <p class="lead">STRIKE ON (the “App”) is a bowling game operated by <strong>DAONSOFT</strong>. We take your privacy seriously and comply with applicable laws. This policy explains what information the App handles and how.</p>
+
+      <div class="summary">
+        <h2>In short</h2>
+        <ul>
+          <li><strong>No sign-up, no login, and no personal information is collected.</strong></li>
+          <li><strong>Game records (best score, total strikes, unlocked balls, challenge stars, sound and language settings) are stored 100% on your device (localStorage)</strong> and are never sent to a server.</li>
+          <li><strong>No ads, no payments, no third-party tracking SDKs.</strong> Every feature is 100% free.</li>
+          <li><strong>Vibration</strong> is used only for short haptic feedback on pin hits and strikes and can be turned off in your device settings.</li>
+        </ul>
+      </div>
+
+      <h2>1. Information We Handle</h2>
+      <ul class="list">
+        <li><strong>Personal information (name, email, phone number, address, account):</strong> Not collected. There is no sign-up or login.</li>
+        <li><strong>Game records stored only on your device:</strong> Best score, total strikes, games played, unlocked balls, selected ball, spare challenge stars, AI difficulty, BGM/SFX settings, and language. Stored only in your browser’s <code>localStorage</code> and never leaves your device.</li>
+        <li><strong>Vibration (optional):</strong> Used only for short haptic feedback on pin hits, strikes, and button taps (<code>navigator.vibrate</code>) on supported devices. It can be turned off in device settings.</li>
+        <li><strong>Sound:</strong> Background music and sound effects are played only through the browser’s audio features. The App never accesses the microphone or any recording device.</li>
+        <li><strong>Network:</strong> Used only to load app files and background music. No gameplay data is transmitted anywhere.</li>
+      </ul>
+
+      <h2>2. Permissions and Their Purpose</h2>
+      <div class="kv">
+        <div class="row"><div class="k">Vibration</div><div class="v">Short haptic feedback for pin hits and strikes only. Can be turned off in device settings.</div></div>
+        <div class="row"><div class="k">Storage (localStorage)</div><div class="v">Stores game records and sound/language settings on your device only. You can clear them anytime by deleting site data or the App.</div></div>
+        <div class="row"><div class="k">Internet</div><div class="v">Used only to load app files and background music. No game records are transmitted.</div></div>
+        <div class="row"><div class="k">Permissions not requested</div><div class="v">Location, contacts, camera, microphone, photos, and notifications are never requested.</div></div>
+      </div>
+
+      <h2>3. External Services and Third Parties</h2>
+      <p>The App contains <strong>no advertising, no third-party analytics or tracking SDKs, and no in-app purchases</strong>. Only the static hosting below is used to serve app files.</p>
+      <ul class="list">
+        <li><strong>GitHub Pages:</strong> Static hosting that serves app files and background music. Standard server request logs (such as your IP address) may be kept when you connect.</li>
+        <li><strong>Font CDNs (none):</strong> The App uses device system fonts and no external font CDN.</li>
+        <li><strong>Payments and ads (none):</strong> Every feature is 100% free and no card or payment details are collected.</li>
+      </ul>
+
+      <h2>4. Storage and Deletion</h2>
+      <p>The App <strong>does not store user data on a server.</strong> Game records and settings live only in your device’s storage (localStorage) and are deleted together when you clear site data or uninstall the App. No copy remains on a server.</p>
+
+      <h2>5. Children’s Privacy</h2>
+      <p>The App does not intentionally collect personal information from children under 14. There is no account and no personal data collected at all.</p>
+
+      <h2>6. Your Choices</h2>
+      <p>You can turn off vibration in your device settings at any time. Records saved on your device can be deleted anytime by clearing site data or uninstalling the App.</p>
+
+      <h2>7. Changes to This Policy</h2>
+      <p>If this policy changes, we will announce it on this page together with the effective date.</p>
+
+      <h2>8. Business Information and Contact</h2>
+      <div class="biz">
+        <dl>
+          <dt>App</dt><dd>STRIKE ON (스트라이크ON · ストライクON)</dd>
+          <dt>Business</dt><dd>DAONSOFT</dd>
+          <dt>CEO</dt><dd>Kim Gi-yeong</dd>
+          <dt>Business Registration No.</dt><dd>428-17-02859</dd>
+          <dt>Mail-Order Sales No.</dt><dd>2026-Gwangju Gwangsan-1025</dd>
+          <dt>Contact</dt><dd><a href="mailto:kiyoung762@gmail.com">kiyoung762@gmail.com</a></dd>
+          <dt>Effective date</dt><dd>December 23, 2026</dd>
+        </dl>
+      </div>
+      <p class="note">For privacy inquiries, please email us at the address above. This page is served from the same domain as the App and can be reopened anytime from the App’s “Privacy Policy” link.</p>
+      <footer>
+        <span>© 2026 DAONSOFT · STRIKE ON</span>
+        <a href="./">Back to App</a>
+      </footer>
+    </article>
+
+    <!-- ═══════════════════ 日本語 ═══════════════════ -->
+    <article class="doc" data-doc="ja" lang="ja">
+      <span class="eyebrow">ストライクON · DAONSOFT</span>
+      <h1>プライバシーポリシー</h1>
+      <p class="effective">施行日: 2026年12月23日</p>
+      <p class="lead">「ストライクON」（以下「本アプリ」）は、<strong>DAONSOFT（ダオンソフト）</strong>が運営するボウリングゲームです。本アプリは利用者の個人情報を大切に扱い、関連法令を遵守します。本ポリシーは、本アプリがどのような情報をどのように扱うかを説明します。</p>
+
+      <div class="summary">
+        <h2>まず要点だけ</h2>
+        <ul>
+          <li><strong>会員登録・ログインはなく、個人情報を収集しません。</strong></li>
+          <li><strong>ゲーム記録（最高スコア、累計ストライク、解禁ボール、チャレンジの星、サウンド・言語設定）は100%端末内（localStorage）にのみ</strong>保存され、サーバーへ送信されません。</li>
+          <li><strong>広告・課金・第三者トラッキングSDKはありません。</strong>すべての機能を100%無料で提供します。</li>
+          <li><strong>バイブレーション</strong>はピンに当たった時の手応えやストライクの短い振動にのみ使用し、端末設定でいつでもオフにできます。</li>
+        </ul>
+      </div>
+
+      <h2>1. 収集する情報</h2>
+      <ul class="list">
+        <li><strong>個人情報（氏名・メール・電話番号・住所・アカウント）:</strong> 収集しません。会員登録・ログインはありません。</li>
+        <li><strong>端末にのみ保存されるゲーム記録:</strong> 最高スコア、累計ストライク数、プレイ回数、解禁ボール、選択中のボール、スペアチャレンジの星（★）、AI難易度、BGM・効果音設定、言語設定。利用者のブラウザの <code>localStorage</code> にのみ保存され、端末の外へ出ません。</li>
+        <li><strong>バイブレーション（任意）:</strong> ピンのヒット・ストライク・タップの短い振動（<code>navigator.vibrate</code>）にのみ使用します。対応端末でのみ動作し、端末設定でオフにできます。</li>
+        <li><strong>サウンド:</strong> BGMと効果音はブラウザの音声機能のみで再生され、マイクなどの録音機器にはアクセスしません。</li>
+        <li><strong>ネットワーク:</strong> アプリのファイルとBGMを読み込む時のみ接続します。プレイ中のデータを外部へ送信することはありません。</li>
+      </ul>
+
+      <h2>2. 権限と利用目的</h2>
+      <div class="kv">
+        <div class="row"><div class="k">バイブレーション</div><div class="v">ピンのヒットやストライクの短い振動にのみ使用します。端末設定でオフにできます。</div></div>
+        <div class="row"><div class="k">ストレージ（localStorage）</div><div class="v">ゲーム記録とサウンド・言語設定を端末内にのみ保存します。サイトデータの削除やアプリ削除でいつでも消去できます。</div></div>
+        <div class="row"><div class="k">インターネット</div><div class="v">アプリファイルとBGMの読み込みにのみ使用します。ゲーム記録は送信しません。</div></div>
+        <div class="row"><div class="k">要求しない権限</div><div class="v">位置情報、連絡先、カメラ、マイク、写真、通知の権限は要求しません。</div></div>
+      </div>
+
+      <h2>3. 外部サービスと第三者</h2>
+      <p>本アプリは<strong>広告を載せず、第三者の分析・追跡SDKを使用せず、アプリ内課金もありません。</strong>アプリファイルを提供するホスティングのみ、下記を利用します。</p>
+      <ul class="list">
+        <li><strong>GitHub Pages:</strong> アプリファイルとBGMを提供する静的ホスティング。接続時に一般的なサーバーリクエスト記録（接続IPなど）が残る場合があります。</li>
+        <li><strong>フォントCDN（なし）:</strong> 外部フォントCDNは使用せず、端末の標準フォントを使用します。</li>
+        <li><strong>決済・広告（なし）:</strong> すべての機能を100%無料で提供し、カード・決済情報を収集しません。</li>
+      </ul>
+
+      <h2>4. 保管および削除</h2>
+      <p>本アプリは利用者データを<strong>サーバーに保存しません。</strong>ゲーム記録と設定は端末のストレージ（localStorage）にのみ保管され、ブラウザのサイトデータ削除またはアプリ削除ですぐに消去されます。サーバーに残るコピーはありません。</p>
+
+      <h2>5. 児童の個人情報</h2>
+      <p>本アプリは14歳未満の児童の個人情報を意図的に収集しません。そもそもアカウントも収集する個人情報もありません。</p>
+
+      <h2>6. 利用者の権利</h2>
+      <p>バイブレーションは端末設定でいつでもオフにできます。端末に保存された記録は、サイトデータの削除やアプリ削除でいつでも消去できます。</p>
+
+      <h2>7. ポリシーの変更</h2>
+      <p>本ポリシーが変更された場合は、このページに施行日とともに掲載します。</p>
+
+      <h2>8. 事業者情報およびお問い合わせ</h2>
+      <div class="biz">
+        <dl>
+          <dt>アプリ</dt><dd>ストライクON (STRIKE ON · 스트라이크ON)</dd>
+          <dt>事業者</dt><dd>DAONSOFT（ダオンソフト）</dd>
+          <dt>代表</dt><dd>キム・ギヨン</dd>
+          <dt>事業者登録番号</dt><dd>428-17-02859</dd>
+          <dt>通信販売業届出番号</dt><dd>第 2026-光州光山-1025 号</dd>
+          <dt>お問い合わせ</dt><dd><a href="mailto:kiyoung762@gmail.com">kiyoung762@gmail.com</a></dd>
+          <dt>施行日</dt><dd>2026年12月23日</dd>
+        </dl>
+      </div>
+      <p class="note">個人情報に関するお問い合わせは上記メールまでお送りください。このページはアプリと同じドメインで提供され、アプリの「プライバシーポリシー」リンクからいつでも開けます。</p>
+      <footer>
+        <span>© 2026 DAONSOFT · ストライクON</span>
+        <a href="./">アプリに戻る</a>
+      </footer>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-lang-btn]');
+      var docs = document.querySelectorAll('[data-doc]');
+      function setLang(l) {
+        for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-lang-btn') === l));
+        for (var k = 0; k < docs.length; k++) docs[k].classList.toggle('on', docs[k].getAttribute('data-doc') === l);
+        document.documentElement.setAttribute('lang', l);
+      }
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener('click', function () { setLang(this.getAttribute('data-lang-btn')); });
+      }
+      try {
+        var nav = (navigator.language || 'ko').toLowerCase();
+        var l = nav.indexOf('ja') === 0 ? 'ja' : (nav.indexOf('en') === 0 ? 'en' : 'ko');
+        if (l !== 'ko') setLang(l);
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

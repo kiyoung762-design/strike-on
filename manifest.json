@@ -1,0 +1,19 @@
+{
+  "name": "스트라이크ON — STRIKE ON",
+  "short_name": "스트라이크ON",
+  "id": "/strike-on/",
+  "description": "스와이프로 훅을 걸고 스트라이크! 정규 10프레임 · AI 대전 · 스페어 챌린지 · 볼 6종 컬렉션 · 100% 무료",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#05041a",
+  "theme_color": "#0a0820",
+  "categories": ["games", "sports"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

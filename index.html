@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <title>스트라이크ON — STRIKE ON | 다온소프트</title>
+  <meta name="description" content="스트라이크ON (STRIKE ON) — 한 손으로 즐기는 스토어급 2.5D 볼링 게임! 스와이프로 훅을 걸고 정규 10프레임·AI 대전·스페어 챌린지·볼 컬렉션 6종에 도전하세요. 100% 무료 · 광고 0 · 가입 0. © DAONSOFT">
+  <meta name="theme-color" content="#0a0820">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="스트라이크ON">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DAONSOFT">
+  <meta property="og:title" content="🎳 스트라이크ON — STRIKE ON | 네온 볼링 아케이드">
+  <meta property="og:description" content="스와이프 한 번으로 훅을 걸고 스트라이크! 정규 10프레임 · AI 대전 · 스페어 챌린지 · 볼 6종 컬렉션 · 100% 무료">
+  <meta property="og:url" content="https://kiyoung762-design.github.io/strike-on/">
+  <meta property="og:image" content="https://kiyoung762-design.github.io/strike-on/assets/og-strike.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="🎳 스트라이크ON — STRIKE ON | 네온 볼링">
+  <meta name="twitter:description" content="스와이프로 훅을 걸고 스트라이크! 정규 10프레임 · AI 대전 · 스페어 챌린지 · 볼 6종 · 100% 무료">
+  <meta name="twitter:image" content="https://kiyoung762-design.github.io/strike-on/assets/og-strike.jpg">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/scoring.js" defer></script>
+  <script src="js/physics.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/render.js" defer></script>
+  <script src="js/game.js" defer></script>
+</head>
+<body class="screen-title">
+
+<div class="app" id="app">
+  <canvas id="lane" aria-label="STRIKE ON bowling lane"></canvas>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar" id="topbar">
+    <button type="button" class="icon-btn back-btn" id="btnBack" aria-label="Back" hidden>←</button>
+    <div class="brand-mini" id="brandMini">DAONSOFT <b>·</b> STRIKE ON</div>
+    <div class="mini-board-wrap" id="miniBoardWrap" hidden>
+      <div class="mini-board" id="miniBoard" aria-label="Scoreboard"></div>
+      <button type="button" class="mini-expand" id="btnBoard" aria-label="Full scoreboard">▾</button>
+    </div>
+    <div class="top-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+      </div>
+      <button type="button" id="bgmBtn" class="icon-btn sound-btn" aria-pressed="true" data-i18n-title="bgmTip"><span id="bgmIcon" aria-hidden="true">🎵</span></button>
+      <button type="button" id="sfxBtn" class="icon-btn sound-btn" aria-pressed="true" data-i18n-title="sfxTip"><span id="sfxIcon" aria-hidden="true">🔊</span></button>
+    </div>
+  </header>
+
+  <!-- ============ TITLE ============ -->
+  <section class="screen screen-title" id="screenTitle">
+    <div class="title-top">
+      <div class="logo-block">
+        <div class="logo-kicker">DAONSOFT · NEON BOWLING</div>
+        <div class="logo-main">
+          <span class="logo-strike">STRIKE</span><span class="logo-on">ON</span>
+        </div>
+        <div class="logo-ko" data-i18n="appName">스트라이크ON</div>
+        <p class="tagline" data-i18n="tagline2">스와이프 한 번으로 훅을 걸고, 스트라이크를 터뜨려라!</p>
+      </div>
+    </div>
+
+    <div class="title-lane-window" aria-hidden="true"></div>
+
+    <div class="title-sheet">
+      <div class="records" id="titleRecords">
+        <div class="rec"><span data-i18n="recBest">최고 점수</span><b id="recBest">0</b></div>
+        <div class="rec"><span data-i18n="recStrikes">누적 스트라이크</span><b id="recStrikes">0</b></div>
+        <div class="rec"><span data-i18n="recGames">플레이</span><b id="recGames">0</b></div>
+      </div>
+
+      <div class="menu">
+        <button type="button" id="btnSolo" class="menu-btn primary">
+          <span class="mb-ico" aria-hidden="true">🎳</span>
+          <span class="mb-text"><b data-i18n="soloTitle">클래식 10프레임</b><small data-i18n="soloSub">혼자서 정규 10프레임 도전</small></span>
+          <span class="mb-arrow" aria-hidden="true">›</span>
+        </button>
+
+        <div class="ai-row">
+          <button type="button" id="btnAi" class="menu-btn">
+            <span class="mb-ico" aria-hidden="true">🤖</span>
+            <span class="mb-text"><b data-i18n="aiTitle">AI 대전</b><small data-i18n="aiSub">AI와 10프레임 점수 대결</small></span>
+            <span class="mb-arrow" aria-hidden="true">›</span>
+          </button>
+          <div class="diff-chips" id="diffChips" role="group" aria-label="AI difficulty">
+            <button type="button" data-diff="rookie" data-i18n="diff_rookie">아마추어</button>
+            <button type="button" data-diff="pro" class="on" data-i18n="diff_pro">프로</button>
+            <button type="button" data-diff="master" data-i18n="diff_master">마스터</button>
+          </div>
+        </div>
+
+        <div class="menu-grid">
+          <button type="button" id="btnChallenge" class="menu-btn">
+            <span class="mb-ico" aria-hidden="true">🎯</span>
+            <span class="mb-text"><b data-i18n="challengeTitle">스페어 챌린지</b><small id="chStarTxt">★ 0 / 30</small></span>
+          </button>
+          <button type="button" id="btnBalls" class="menu-btn">
+            <span class="mb-ico" aria-hidden="true">🎨</span>
+            <span class="mb-text"><b data-i18n="ballsTitle">볼 컬렉션</b><small id="ballCntTxt">0 / 6</small></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="title-foot">
+        <a href="privacy.html" data-i18n="privacy">개인정보처리방침</a>
+        <span data-i18n="footer">© 2026 다온소프트 (DAONSOFT)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section class="screen screen-game" id="screenGame" hidden>
+    <div class="game-hud">
+      <div class="hud-left">
+        <div class="hud-frame"><b id="hudFrameNum">1</b><small id="hudFrameLabel" data-i18n="hudFrame">프레임</small></div>
+        <div class="hud-turn" id="hudTurn">나 · 1구</div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-score"><small data-i18n="hudTotal">합계</small><b id="hudTotal">0</b></div>
+        <button type="button" id="btnBoard2" class="chip-btn" data-i18n="hudBoard">스코어보드</button>
+      </div>
+    </div>
+
+    <div class="vs-pill" id="vsPill" hidden>
+      <span class="vs-me"><i data-i18n="hudMe">나</i><b id="vsMe">0</b></span>
+      <span class="vs-tag" data-i18n="hudVs">VS</span>
+      <span class="vs-ai"><b id="vsAi">0</b><i id="vsAiName">AI</i></span>
+    </div>
+
+    <div class="ch-hud" id="chHud" hidden>
+      <div class="ch-hud-title"><b id="chHudStage">스테이지 1</b><span id="chHudName"></span></div>
+      <div class="ch-hud-meta">
+        <span class="ch-pins" id="chHudPins">남은 핀 3</span>
+        <span class="ch-tries" id="chHudTries"><i>●</i><i>●</i><i>●</i></span>
+      </div>
+    </div>
+
+    <div class="game-bottom">
+      <div class="toast" id="toast" hidden></div>
+      <div class="drag-pill" id="dragPill" hidden>
+        <span class="dp-power"><i id="dpPowerFill"></i></span>
+        <span id="dpPowerTxt">파워 0%</span>
+        <span class="dp-sep">·</span>
+        <span id="dpSpinTxt">스트레이트</span>
+      </div>
+      <div class="bottom-row">
+        <button type="button" id="btnPosReset" class="pill-btn round" aria-label="Reset ball position" data-i18n-title="hudReset">↺</button>
+        <div class="pos-slider" aria-label="Ball position">
+          <span class="pos-ico" aria-hidden="true">🎳</span>
+          <input id="posSlider" type="range" min="-1" max="1" step="0.01" value="0" aria-label="Ball position">
+        </div>
+        <button type="button" id="btnQuick" class="pill-btn accent" data-i18n="hudQuick">빠른 투구</button>
+      </div>
+      <div class="hint" id="hudHint" data-i18n="hudHint">공을 앞으로 스와이프해 투구! 휘어 그으면 훅이 걸려요</div>
+    </div>
+  </section>
+
+  <!-- ============ CHALLENGE SELECT ============ -->
+  <section class="screen screen-list screen-challenge" id="screenChallenge" hidden>
+    <div class="list-head">
+      <h2 data-i18n="chTitle">스페어 챌린지</h2>
+      <p data-i18n="chSub">실전 난이도별 남은 핀 배치를 단 한 번의 투구로 깨자!</p>
+      <div class="list-progress"><span id="chStarsTotal">★ 0 / 30</span><span class="dot">·</span><span data-i18n="chAttempts">도전 기회 3번 · 1번에 깨면 ★★★</span></div>
+    </div>
+    <div class="card-grid challenge-grid" id="challengeGrid"></div>
+  </section>
+
+  <!-- ============ BALL COLLECTION ============ -->
+  <section class="screen screen-list screen-balls" id="screenBalls" hidden>
+    <div class="list-head">
+      <h2 data-i18n="blTitle">볼 컬렉션</h2>
+      <p data-i18n="blSub">스트라이크와 점수로 개성 있는 볼 6종을 해금하세요</p>
+      <div class="list-progress"><span id="ballsProgress">0 / 6</span><span class="dot">·</span><span id="ballsStats"></span></div>
+    </div>
+    <div class="card-grid ball-grid" id="ballGrid"></div>
+  </section>
+
+  <!-- ============ MODAL ============ -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-box" id="modalBox" role="dialog" aria-modal="true">
+      <button type="button" class="modal-x" id="modalX" aria-label="Close">✕</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+</div>
+
+<noscript>STRIKE ON을 사용하려면 JavaScript가 필요합니다.</noscript>
+</body>
+</html>
